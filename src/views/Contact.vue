@@ -120,8 +120,9 @@ export default {
 .contact-note {
   margin-top: 1.5rem;
   padding: 1.5rem;
-  border-radius: 20px;
+  border-radius: 24px;
   background: var(--surface-gray);
+  box-shadow: var(--floating-shadow-soft);
 }
 
 .contact-note__label {

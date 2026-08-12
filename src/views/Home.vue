@@ -182,8 +182,32 @@ export default {
 }
 
 .hero-section {
-  padding-top: 4rem;
-  padding-bottom: 2.5rem;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 5.5rem 2rem 3.5rem;
+  border-radius: 32px;
+  background:
+    radial-gradient(ellipse at 12% 18%, rgba(56, 189, 248, 0.42) 0%, rgba(56, 189, 248, 0.18) 24%, transparent 48%),
+    radial-gradient(ellipse at 88% 8%, rgba(59, 130, 246, 0.48) 0%, rgba(59, 130, 246, 0.18) 26%, transparent 52%),
+    radial-gradient(ellipse at 64% 86%, rgba(45, 212, 191, 0.28) 0%, rgba(45, 212, 191, 0.1) 30%, transparent 58%),
+    radial-gradient(ellipse at 34% 76%, rgba(30, 64, 175, 0.62) 0%, rgba(30, 64, 175, 0.26) 28%, transparent 56%),
+    linear-gradient(135deg, #020617 0%, #071426 42%, #0f2747 100%);
+  box-shadow: var(--floating-shadow);
+}
+
+.hero-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    linear-gradient(115deg, rgba(255, 255, 255, 0.16), transparent 34%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 92px),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 92px);
+  mix-blend-mode: screen;
+  opacity: 0.68;
+  pointer-events: none;
 }
 
 .hero-grid,
@@ -194,12 +218,15 @@ export default {
 }
 
 .hero-grid {
+  position: relative;
+  z-index: 2;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   align-items: end;
 }
 
 .hero-copy {
   max-width: 52rem;
+  padding: 1.5rem 0;
 }
 
 .hero-title {
@@ -228,12 +255,33 @@ export default {
   padding: 2rem;
 }
 
+.hero-panel {
+  position: relative;
+  transform: translateY(1rem);
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(6, 18, 36, 0.58);
+  box-shadow: 0 24px 70px rgba(2, 6, 23, 0.3);
+  backdrop-filter: blur(18px);
+}
+
+.hero-panel::before {
+  content: none;
+  position: absolute;
+  inset: 1rem auto auto -1rem;
+  width: 7rem;
+  height: 7rem;
+  border-radius: 28px;
+  background: rgba(20, 184, 166, 0.12);
+  box-shadow: var(--floating-shadow-soft);
+  z-index: -1;
+}
+
 .hero-panel__label,
 .positioning-card__label {
   font-size: 0.9rem;
   font-weight: 700;
   text-transform: uppercase;
-  color: #93c5fd;
+  color: var(--brand-blue);
   letter-spacing: 0.18em;
 }
 
@@ -280,8 +328,9 @@ export default {
 
 .positioning-card {
   padding: 1.5rem;
-  border-radius: 20px;
+  border-radius: 24px;
   background: var(--surface-gray);
+  box-shadow: var(--floating-shadow-soft);
 }
 
 .positioning-card__label {
@@ -347,6 +396,13 @@ export default {
   .themes-cards,
   .audience-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-section {
+    padding: 4rem 1.25rem 2rem;
+    border-radius: 26px;
   }
 }
 </style>

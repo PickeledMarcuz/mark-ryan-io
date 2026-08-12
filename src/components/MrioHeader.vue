@@ -108,11 +108,10 @@ export default {
 <style scoped lang="scss">
 .site-header {
   position: sticky;
-  top: 0;
+  top: 1rem;
   z-index: 30;
-  background: var(--header-bg);
-  border-bottom: 1px solid var(--header-border);
-  backdrop-filter: blur(18px);
+  background: transparent;
+  padding-top: 1rem;
 }
 
 .site-header__inner {
@@ -120,8 +119,12 @@ export default {
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
-  padding-top: 1rem;
-  padding-bottom: 1rem;
+  padding: 0.7rem 0.75rem;
+  border: 1px solid var(--header-border);
+  border-radius: 999px;
+  background: var(--header-bg);
+  box-shadow: var(--floating-shadow-soft);
+  backdrop-filter: blur(22px);
 }
 
 .site-header__brand {
@@ -134,6 +137,7 @@ export default {
   text-align: left;
   cursor: pointer;
   text-decoration: none;
+  padding-left: 0.35rem;
 }
 
 .site-header__brand:hover {
@@ -146,7 +150,7 @@ export default {
   justify-content: center;
   width: 2.75rem;
   height: 2.75rem;
-  border-radius: 1rem;
+  border-radius: 999px;
   background: var(--brand-mark-bg);
   border: 1px solid var(--brand-mark-border);
   box-shadow: 0 0 30px var(--brand-mark-shadow);
@@ -155,7 +159,7 @@ export default {
 .brand-mark__image {
   width: 2rem;
   height: 2rem;
-  border-radius: 0.75rem;
+  border-radius: 999px;
   object-fit: contain;
 }
 
@@ -192,15 +196,20 @@ export default {
 
 .site-header__nav--mobile {
   display: none;
-  border-top: 1px solid var(--header-border-strong);
+  border-top: 0;
+  margin-top: 0.75rem;
 }
 
 .site-header__nav-list {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  padding-top: 0.75rem;
-  padding-bottom: 0.75rem;
+  padding: 0.55rem;
+  border: 1px solid var(--header-border);
+  border-radius: 999px;
+  background: var(--header-bg);
+  box-shadow: var(--floating-shadow-soft);
+  backdrop-filter: blur(22px);
 }
 
 .nav-button {
@@ -260,12 +269,27 @@ export default {
 
   .site-header__inner {
     flex-wrap: wrap;
+    border-radius: 28px;
   }
 }
 
 @media (max-width: 640px) {
+  .site-header {
+    top: 0.5rem;
+    padding-top: 0.5rem;
+  }
+
   .site-header__inner {
     align-items: flex-start;
+  }
+
+  .site-header__actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .brand-subtitle {
+    font-size: 0.82rem;
   }
 }
 </style>

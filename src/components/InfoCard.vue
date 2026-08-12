@@ -55,6 +55,14 @@ export default {
 .info-card {
   padding: 2rem;
   text-align: left;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.info-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--floating-shadow);
 }
 
 .info-card--centered {
