@@ -227,8 +227,6 @@ export const blogContent = {
 };
 
 export const contactContent = {
-  primaryEmail: 'hello@mark-ryan.io',
-  calendarUrl: 'https://cal.com/mark-ryan/intro',
   channels: [
     {
       title: 'Strategic discussion',

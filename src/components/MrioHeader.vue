@@ -42,8 +42,8 @@
         <theme-toggle :current-theme="theme" @toggle="$emit('toggle-theme')" />
         <a
           class="site-header__cta"
-          href="/contact"
-          @click="handleNavigate($event, '/contact')"
+          href="/contact#book-intro"
+          @click="handleNavigate($event, '/contact#book-intro')"
         >
           Book a conversation
         </a>

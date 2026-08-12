@@ -12,7 +12,7 @@
             align technical decisions with real business outcomes.
           </p>
           <div class="hero-actions">
-            <a class="primary-button" href="/contact" @click="handleNavigate($event, '/contact')">
+            <a class="primary-button" href="/contact#book-intro" @click="handleNavigate($event, '/contact#book-intro')">
               Discuss an engagement
             </a>
             <a class="ghost-button" href="/services" @click="handleNavigate($event, '/services')">

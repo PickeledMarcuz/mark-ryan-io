@@ -66,15 +66,24 @@ export default {
       document.documentElement.setAttribute('data-theme', this.theme);
     },
     normalizePath(path) {
-      if (!path || path === '') {
+      const pathname = this.getPathname(path);
+
+      if (!pathname || pathname === '') {
         return '/';
       }
 
-      if (path.length > 1 && path.endsWith('/')) {
-        return path.slice(0, -1);
+      if (pathname.length > 1 && pathname.endsWith('/')) {
+        return pathname.slice(0, -1);
       }
 
-      return routeMap[path] ? path : '/';
+      return routeMap[pathname] ? pathname : '/';
+    },
+    getPathname(path) {
+      return path.split('#')[0] || '/';
+    },
+    getHash(path) {
+      const parts = path.split('#');
+      return parts.length > 1 ? parts[1] : '';
     },
     handlePopState() {
       this.currentPath = this.normalizePath(window.location.pathname);
@@ -82,16 +91,29 @@ export default {
     },
     navigate(path) {
       const nextPath = this.normalizePath(path);
+      const nextHash = this.getHash(path);
+      const nextUrl = nextHash ? `${nextPath}#${nextHash}` : nextPath;
 
       if (nextPath === this.currentPath) {
+        this.scrollToTarget(nextHash);
+        return;
+      }
+
+      window.history.pushState({}, '', nextUrl);
+      this.currentPath = nextPath;
+      this.updateDocumentMetadata();
+      window.setTimeout(() => this.scrollToTarget(nextHash), 260);
+    },
+    scrollToTarget(hash) {
+      if (!hash) {
         window.scrollTo({ top: 0, behavior: 'smooth' });
         return;
       }
 
-      window.history.pushState({}, '', nextPath);
-      this.currentPath = nextPath;
-      this.updateDocumentMetadata();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const target = document.getElementById(hash);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     },
     updateDocumentMetadata() {
       if (!this.currentRoute) {
