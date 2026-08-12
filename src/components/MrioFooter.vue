@@ -19,10 +19,10 @@
           Navigate
         </p>
         <div class="footer-links">
-          <button class="footer-link" type="button" @click="$emit('navigate', '/')">Home</button>
-          <button class="footer-link" type="button" @click="$emit('navigate', '/about')">Profile</button>
-          <button class="footer-link" type="button" @click="$emit('navigate', '/services')">Advisory</button>
-          <button class="footer-link" type="button" @click="$emit('navigate', '/blog')">Insights</button>
+          <a class="footer-link" href="/" @click="handleNavigate($event, '/')">Home</a>
+          <a class="footer-link" href="/about" @click="handleNavigate($event, '/about')">Profile</a>
+          <a class="footer-link" href="/services" @click="handleNavigate($event, '/services')">Advisory</a>
+          <a class="footer-link" href="/blog" @click="handleNavigate($event, '/blog')">Insights</a>
         </div>
       </div>
 
@@ -32,9 +32,9 @@
         </p>
         <div class="footer-contact stack-sm">
           <p>Available for advisory, technical leadership, and transformation engagements.</p>
-          <button class="footer-link" type="button" @click="$emit('navigate', '/contact')">
+          <a class="footer-link" href="/contact" @click="handleNavigate($event, '/contact')">
             Start a conversation
-          </button>
+          </a>
         </div>
       </div>
     </div>
@@ -52,6 +52,16 @@
 export default {
   name: 'MrioFooter',
   emits: ['navigate'],
+  methods: {
+    handleNavigate(event, path) {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+        return;
+      }
+
+      event.preventDefault();
+      this.$emit('navigate', path);
+    },
+  },
 };
 </script>
 
@@ -111,6 +121,7 @@ export default {
   padding: 0;
   text-align: left;
   color: var(--footer-link);
+  text-decoration: none;
   transition: color 160ms ease;
 }
 

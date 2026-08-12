@@ -12,12 +12,12 @@
             align technical decisions with real business outcomes.
           </p>
           <div class="hero-actions">
-            <button class="primary-button" type="button" @click="$emit('navigate', '/contact')">
+            <a class="primary-button" href="/contact" @click="handleNavigate($event, '/contact')">
               Discuss an engagement
-            </button>
-            <button class="ghost-button" type="button" @click="$emit('navigate', '/services')">
+            </a>
+            <a class="ghost-button" href="/services" @click="handleNavigate($event, '/services')">
               Explore advisory services
-            </button>
+            </a>
           </div>
         </div>
 
@@ -152,7 +152,7 @@ import SectionIntro from '../components/SectionIntro.vue';
 import { homeContent } from '../content/siteContent';
 
 export default {
-  name: 'Home',
+  name: 'HomePage',
   components: {
     InfoCard,
     SectionIntro,
@@ -162,6 +162,16 @@ export default {
     return {
       ...homeContent,
     };
+  },
+  methods: {
+    handleNavigate(event, path) {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+        return;
+      }
+
+      event.preventDefault();
+      this.$emit('navigate', path);
+    },
   },
 };
 </script>

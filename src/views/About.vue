@@ -11,6 +11,9 @@
 
       <div class="panel about-profile text-left">
         <h2 class="about-profile__title">How I show up</h2>
+        <ul class="about-highlights">
+          <li v-for="highlight in highlights" :key="highlight">{{ highlight }}</li>
+        </ul>
         <div class="about-profile__grid">
           <info-card
             v-for="profile in profiles"
@@ -56,7 +59,7 @@ import SectionIntro from '../components/SectionIntro.vue';
 import { aboutContent } from '../content/siteContent';
 
 export default {
-  name: 'About',
+  name: 'AboutPage',
   components: {
     InfoCard,
     SectionIntro,
@@ -101,6 +104,17 @@ export default {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.5rem;
   margin-top: 1.5rem;
+}
+
+.about-highlights {
+  margin-top: 1.25rem;
+  padding-left: 1.2rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+
+.about-highlights li + li {
+  margin-top: 0.5rem;
 }
 
 .about-approach {

@@ -23,13 +23,18 @@
           />
         </div>
 
+        <div class="contact-actions">
+          <a class="primary-button" :href="`mailto:${primaryEmail}`">Email Mark</a>
+          <a class="secondary-button" :href="calendarUrl" target="_blank" rel="noreferrer">
+            Book an intro
+          </a>
+        </div>
+
         <div class="contact-note">
-          <p class="contact-note__label">
-            Next site enhancement
-          </p>
+          <p class="contact-note__label">Example contact details</p>
           <p class="contact-note__copy text-gray-700">
-            Replace this section with your preferred contact method, calendar link, or a simple
-            inquiry form once you’re ready.
+            The email and calendar link are starter content. Swap them for your preferred contact
+            method before launch.
           </p>
         </div>
       </div>
@@ -54,7 +59,7 @@ import SectionIntro from '../components/SectionIntro.vue';
 import { contactContent } from '../content/siteContent';
 
 export default {
-  name: 'Contact',
+  name: 'ContactPage',
   components: {
     InfoCard,
     SectionIntro,
@@ -105,8 +110,15 @@ export default {
   margin-top: 1.5rem;
 }
 
-.contact-note {
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
   margin-top: 2rem;
+}
+
+.contact-note {
+  margin-top: 1.5rem;
   padding: 1.5rem;
   border-radius: 20px;
   background: var(--surface-gray);

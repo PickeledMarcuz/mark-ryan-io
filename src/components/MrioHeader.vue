@@ -1,10 +1,10 @@
 <template>
   <header class="site-header">
     <div class="section-shell site-header__inner">
-      <button
+      <a
         class="site-header__brand"
-        type="button"
-        @click="$emit('navigate', '/')"
+        href="/"
+        @click="handleNavigate($event, '/')"
       >
         <span class="brand-mark">
           <img
@@ -21,49 +21,49 @@
             Cybersecurity, Engineering, Advisory
           </span>
         </span>
-      </button>
+      </a>
 
       <nav class="site-header__nav site-header__nav--desktop">
-        <button
+        <a
           v-for="route in routes"
           :key="route.path"
+          :href="route.path"
           :class="[
             'nav-button',
             currentPath === route.path ? 'nav-button--active' : 'nav-button--default',
           ]"
-          type="button"
-          @click="$emit('navigate', route.path)"
+          @click="handleNavigate($event, route.path)"
         >
           {{ route.label }}
-        </button>
+        </a>
       </nav>
 
       <div class="site-header__actions">
         <theme-toggle :current-theme="theme" @toggle="$emit('toggle-theme')" />
-        <button
+        <a
           class="site-header__cta"
-          type="button"
-          @click="$emit('navigate', '/contact')"
+          href="/contact"
+          @click="handleNavigate($event, '/contact')"
         >
-          Book A Conversation
-        </button>
+          Book a conversation
+        </a>
       </div>
     </div>
 
     <nav class="site-header__nav site-header__nav--mobile">
       <div class="section-shell site-header__nav-list">
-        <button
+        <a
           v-for="route in routes"
           :key="route.path"
+          :href="route.path"
           :class="[
             'nav-button',
             currentPath === route.path ? 'nav-button--active' : 'nav-button--mobile',
           ]"
-          type="button"
-          @click="$emit('navigate', route.path)"
+          @click="handleNavigate($event, route.path)"
         >
           {{ route.label }}
-        </button>
+        </a>
       </div>
     </nav>
   </header>
@@ -92,6 +92,16 @@ export default {
     },
   },
   emits: ['navigate', 'toggle-theme'],
+  methods: {
+    handleNavigate(event, path) {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+        return;
+      }
+
+      event.preventDefault();
+      this.$emit('navigate', path);
+    },
+  },
 };
 </script>
 
@@ -123,6 +133,7 @@ export default {
   color: var(--header-brand);
   text-align: left;
   cursor: pointer;
+  text-decoration: none;
 }
 
 .site-header__brand:hover {
@@ -198,6 +209,7 @@ export default {
   font-size: 0.95rem;
   font-weight: 600;
   transition: all 160ms ease;
+  text-decoration: none;
 }
 
 .nav-button--active {
@@ -228,6 +240,7 @@ export default {
   font-size: 0.95rem;
   font-weight: 700;
   cursor: pointer;
+  text-decoration: none;
   transition: all 160ms ease;
 }
 

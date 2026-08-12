@@ -1,29 +1,23 @@
 # mark-ryan-io
 
-## Project setup
+Personal website for Mark Ryan, focused on senior software engineering and cybersecurity advisory.
+
+## Development
 
 ```shell
-yarn install
+npm install
+npm run dev
 ```
 
-### Compiles and hot-reloads for development
+## Production Build
 
 ```shell
-yarn serve
+npm run build
+npm run serve
 ```
 
-### Compiles and minifies for production
+## Linting
 
 ```shell
-yarn build
+npm run lint
 ```
-
-### Lints and fixes files
-
-```shell
-yarn lint
-```
-
-### Customize configuration
-
-See [Configuration Reference](https://cli.vuejs.org/config/).

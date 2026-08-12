@@ -99,21 +99,35 @@ export default {
       }
 
       document.title = this.currentRoute.title;
+      this.setMetaAttribute('name', 'description', this.currentRoute.description);
+      this.setMetaAttribute('property', 'og:title', this.currentRoute.title);
+      this.setMetaAttribute('property', 'og:description', this.currentRoute.description);
+      this.setMetaAttribute('property', 'og:url', `${window.location.origin}${this.currentRoute.path}`);
+      this.setMetaAttribute('name', 'twitter:title', this.currentRoute.title);
+      this.setMetaAttribute('name', 'twitter:description', this.currentRoute.description);
+      this.setLinkAttribute('canonical', `${window.location.origin}${this.currentRoute.path}`);
+    },
+    setMetaAttribute(attributeName, attributeValue, content) {
+      let tag = document.querySelector(`meta[${attributeName}="${attributeValue}"]`);
 
-      const descriptionTag = document.querySelector('meta[name="description"]');
-      if (descriptionTag) {
-        descriptionTag.setAttribute('content', this.currentRoute.description);
+      if (!tag) {
+        tag = document.createElement('meta');
+        tag.setAttribute(attributeName, attributeValue);
+        document.head.appendChild(tag);
       }
 
-      const ogTitleTag = document.querySelector('meta[property="og:title"]');
-      if (ogTitleTag) {
-        ogTitleTag.setAttribute('content', this.currentRoute.title);
+      tag.setAttribute('content', content);
+    },
+    setLinkAttribute(rel, href) {
+      let tag = document.querySelector(`link[rel="${rel}"]`);
+
+      if (!tag) {
+        tag = document.createElement('link');
+        tag.setAttribute('rel', rel);
+        document.head.appendChild(tag);
       }
 
-      const ogDescriptionTag = document.querySelector('meta[property="og:description"]');
-      if (ogDescriptionTag) {
-        ogDescriptionTag.setAttribute('content', this.currentRoute.description);
-      }
+      tag.setAttribute('href', href);
     },
     toggleTheme() {
       this.theme = this.theme === 'dark' ? 'light' : 'dark';

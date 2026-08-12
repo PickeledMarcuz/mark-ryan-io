@@ -2,45 +2,45 @@ export const homeContent = {
   audiences: [
     {
       eyebrow: 'Leadership teams',
-      title: 'Clearer decisions under technical pressure.',
-      body: 'For executives and founders who need a trusted translator between business risk, security exposure, and delivery realities.',
+      title: 'Clear technical decisions under security pressure.',
+      body: 'For executives and founders who need senior engineering judgment, security fluency, and practical sequencing when systems matter.',
     },
     {
       eyebrow: 'Product and engineering organizations',
-      title: 'Technical direction that teams can actually execute.',
-      body: 'For organizations modernizing platforms, improving delivery confidence, or navigating architecture and operating model change.',
+      title: 'Engineering direction that teams can execute.',
+      body: 'For teams modernizing platforms, improving reliability, strengthening security, or recovering delivery confidence.',
     },
     {
       eyebrow: 'Transformation programs',
       title: 'Pragmatic momentum for high-stakes initiatives.',
-      body: 'For programs that need sharper prioritization, better cross-functional alignment, and a path from analysis to measurable progress.',
+      body: 'For programs that need sharper prioritization, better cross-functional alignment, and a route from assessment to measurable progress.',
     },
   ],
   capabilities: [
     {
       eyebrow: 'Cybersecurity Expert',
-      title: 'Protecting systems, operations, and trust.',
-      body: 'Security reviews, secure architecture guidance, control design, and pragmatic roadmaps that help teams reduce exposure without slowing delivery.',
+      title: 'Reducing risk without slowing delivery.',
+      body: 'Security reviews, secure architecture guidance, threat-informed prioritization, and pragmatic remediation plans.',
     },
     {
       eyebrow: 'Senior Software Engineer',
-      title: 'Building and modernizing business-critical platforms.',
-      body: 'From architecture to implementation, I help teams improve reliability, developer velocity, and maintainability where it matters most.',
+      title: 'Building and modernizing critical platforms.',
+      body: 'Architecture, implementation support, reliability improvement, and engineering leadership for systems that need to keep earning trust.',
     },
     {
       eyebrow: 'Management Consultant',
-      title: 'Turning technical complexity into executable decisions.',
-      body: 'Stakeholder alignment, prioritization, and transformation plans that give leadership a clear path from analysis to action.',
+      title: 'Turning technical complexity into decisions.',
+      body: 'Stakeholder alignment, prioritization, and transformation planning that connects board-level intent with delivery reality.',
     },
   ],
   engagementThemes: [
     {
       title: 'Board and executive advisory',
-      body: 'Clear guidance on cyber risk, delivery risk, and investment priorities.',
+      body: 'Clear guidance on cyber risk, platform risk, delivery risk, and investment priorities.',
     },
     {
       title: 'Architecture and engineering strategy',
-      body: 'Decisions that support secure growth, resilience, and delivery speed.',
+      body: 'Technical direction that supports secure growth, resilience, maintainability, and delivery speed.',
     },
     {
       title: 'Transformation planning',
@@ -48,7 +48,7 @@ export const homeContent = {
     },
     {
       title: 'Technical problem solving',
-      body: 'Hands-on support where the details matter and leadership still needs confidence.',
+      body: 'Hands-on support where implementation detail matters and leadership still needs confidence.',
     },
   ],
   heroMetrics: [
@@ -66,20 +66,20 @@ export const homeContent = {
     },
   ],
   positioningItems: [
-    'Security and delivery transformation',
+    'Secure platform modernization',
     'Technical due diligence and remediation planning',
-    'Architecture and leadership support for complex products',
+    'Architecture and leadership support for complex software products',
   ],
   proof: [
     {
       eyebrow: 'Security',
       title: 'Risk translated into action.',
-      body: 'Security recommendations framed in business terms and delivery sequencing rather than abstract checklists.',
+      body: 'Security recommendations framed in business terms and delivery sequence instead of abstract checklists.',
     },
     {
       eyebrow: 'Engineering',
       title: 'Hands-on credibility where it matters.',
-      body: 'Architecture and implementation depth that helps teams trust the strategy because it is grounded in execution detail.',
+      body: 'Architecture and implementation depth that makes strategy believable because it is grounded in execution detail.',
     },
     {
       eyebrow: 'Consulting',
@@ -139,6 +139,11 @@ export const aboutContent = {
       body: 'Structuring initiatives so people, process, and technology move together.',
     },
   ],
+  highlights: [
+    'Senior software engineer with experience across architecture, delivery, modernization, and hands-on implementation.',
+    'Cybersecurity professional focused on secure design, pragmatic risk reduction, and resilient operating practices.',
+    'Comfortable working from code-level detail through executive-level decision support.',
+  ],
 };
 
 export const servicesContent = {
@@ -185,6 +190,23 @@ export const servicesContent = {
 };
 
 export const blogContent = {
+  posts: [
+    {
+      eyebrow: 'Engineering',
+      title: 'How I approach secure platform modernization',
+      body: 'A practical note on reducing risk while improving maintainability, reliability, and team velocity.',
+    },
+    {
+      eyebrow: 'Cybersecurity',
+      title: 'Security reviews that engineering teams can act on',
+      body: 'Example thinking on turning findings into sequencing, ownership, and delivery-ready remediation.',
+    },
+    {
+      eyebrow: 'Leadership',
+      title: 'Explaining technical risk without losing the room',
+      body: 'A short executive-facing framework for connecting cyber and engineering tradeoffs to business decisions.',
+    },
+  ],
   topics: [
     {
       eyebrow: 'Cybersecurity',
@@ -205,14 +227,16 @@ export const blogContent = {
 };
 
 export const contactContent = {
+  primaryEmail: 'hello@mark-ryan.io',
+  calendarUrl: 'https://cal.com/mark-ryan/intro',
   channels: [
     {
       title: 'Strategic discussion',
-      body: 'For leadership teams exploring security, engineering, or transformation priorities.',
+      body: 'For leadership teams exploring security posture, platform risk, engineering strategy, or transformation priorities.',
     },
     {
       title: 'Technical advisory',
-      body: 'For architecture reviews, delivery issues, or high-stakes implementation decisions.',
+      body: 'For architecture reviews, secure design questions, delivery issues, or high-stakes implementation decisions.',
     },
     {
       title: 'Consulting engagement',

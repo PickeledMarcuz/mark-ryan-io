@@ -64,7 +64,7 @@ import SectionIntro from '../components/SectionIntro.vue';
 import { servicesContent } from '../content/siteContent';
 
 export default {
-  name: 'Services',
+  name: 'ServicesPage',
   components: {
     InfoCard,
     SectionIntro,
