@@ -5,26 +5,24 @@
         <div class="hero-copy text-left text-white">
           <p class="eyebrow">Independent Advisor</p>
           <h1 class="hero-title">
-            Cybersecurity expertise, senior engineering depth, and consulting discipline in one partner.
+            Secure systems. Stronger engineering. Clear decisions.
           </h1>
           <p class="hero-summary text-gray-300">
-            I help leadership teams secure critical systems, modernize software delivery, and
-            align technical decisions with real business outcomes.
+            I help leadership teams secure critical systems, modernize software
+            delivery, and align technical decisions with real business outcomes.
           </p>
           <div class="hero-actions">
-            <a class="primary-button" href="/contact#book-intro" @click="handleNavigate($event, '/contact#book-intro')">
+            <a class="primary-button" href="/contact#book-intro">
               Discuss an engagement
             </a>
-            <a class="ghost-button" href="/services" @click="handleNavigate($event, '/services')">
+            <a class="ghost-button" href="/services">
               Explore advisory services
             </a>
           </div>
         </div>
 
         <div class="panel-dark hero-panel">
-          <p class="hero-panel__label">
-            What I bring
-          </p>
+          <p class="hero-panel__label">What I bring</p>
           <div class="hero-metrics">
             <div
               v-for="metric in heroMetrics"
@@ -49,18 +47,16 @@
         />
         <div class="stack-md text-left text-gray-600">
           <p>
-            Security without engineering context creates friction. Engineering without business
-            alignment creates waste.
+            Security without engineering context creates friction. Engineering
+            without business alignment creates waste.
           </p>
           <p>
-            My approach bridges both, so teams can move faster while improving control,
-            confidence, and decision quality.
+            My approach bridges both, so teams can move faster while improving
+            control, confidence, and decision quality.
           </p>
         </div>
         <div class="positioning-card">
-          <p class="positioning-card__label">
-            Best fit engagements
-          </p>
+          <p class="positioning-card__label">Best fit engagements</p>
           <ul class="positioning-list">
             <li v-for="item in positioningItems" :key="item">{{ item }}</li>
           </ul>
@@ -157,21 +153,10 @@ export default {
     InfoCard,
     SectionIntro,
   },
-  emits: ['navigate'],
   data() {
     return {
       ...homeContent,
     };
-  },
-  methods: {
-    handleNavigate(event, path) {
-      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
-        return;
-      }
-
-      event.preventDefault();
-      this.$emit('navigate', path);
-    },
   },
 };
 </script>
@@ -188,10 +173,30 @@ export default {
   padding: 5.5rem 2rem 3.5rem;
   border-radius: 32px;
   background:
-    radial-gradient(ellipse at 12% 18%, rgba(56, 189, 248, 0.42) 0%, rgba(56, 189, 248, 0.18) 24%, transparent 48%),
-    radial-gradient(ellipse at 88% 8%, rgba(59, 130, 246, 0.48) 0%, rgba(59, 130, 246, 0.18) 26%, transparent 52%),
-    radial-gradient(ellipse at 64% 86%, rgba(45, 212, 191, 0.28) 0%, rgba(45, 212, 191, 0.1) 30%, transparent 58%),
-    radial-gradient(ellipse at 34% 76%, rgba(30, 64, 175, 0.62) 0%, rgba(30, 64, 175, 0.26) 28%, transparent 56%),
+    radial-gradient(
+      ellipse at 12% 18%,
+      rgba(56, 189, 248, 0.42) 0%,
+      rgba(56, 189, 248, 0.18) 24%,
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 88% 8%,
+      rgba(59, 130, 246, 0.48) 0%,
+      rgba(59, 130, 246, 0.18) 26%,
+      transparent 52%
+    ),
+    radial-gradient(
+      ellipse at 64% 86%,
+      rgba(45, 212, 191, 0.28) 0%,
+      rgba(45, 212, 191, 0.1) 30%,
+      transparent 58%
+    ),
+    radial-gradient(
+      ellipse at 34% 76%,
+      rgba(30, 64, 175, 0.62) 0%,
+      rgba(30, 64, 175, 0.26) 28%,
+      transparent 56%
+    ),
     linear-gradient(135deg, #020617 0%, #071426 42%, #0f2747 100%);
   box-shadow: var(--floating-shadow);
 }
@@ -203,8 +208,16 @@ export default {
   z-index: 0;
   background:
     linear-gradient(115deg, rgba(255, 255, 255, 0.16), transparent 34%),
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 92px),
-    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 92px);
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.035) 0 1px,
+      transparent 1px 92px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.025) 0 1px,
+      transparent 1px 92px
+    );
   mix-blend-mode: screen;
   opacity: 0.68;
   pointer-events: none;
@@ -221,7 +234,7 @@ export default {
   position: relative;
   z-index: 2;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  align-items: end;
+  align-items: center;
 }
 
 .hero-copy {
@@ -232,7 +245,7 @@ export default {
 .hero-title {
   margin-top: 1.5rem;
   max-width: 56rem;
-  font-size: clamp(2.8rem, 7vw, 5.2rem);
+  font-size: clamp(2.5rem, 5vw, 4rem);
   line-height: 1.05;
 }
 

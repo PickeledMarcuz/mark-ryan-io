@@ -23,3 +23,8 @@ pnpm-debug.log*
 *.njsproj
 *.sln
 *.sw?
+
+.env
+.prerender/
+playwright-report/
+test-results/
