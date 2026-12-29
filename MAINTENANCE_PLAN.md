@@ -136,7 +136,24 @@ and the repository has one clear supported deployment path.
   limits on a preview, then perform an authorized real delivery/calendar check.
   Nothing has been pushed or deployed as part of this implementation.
 
-## Implementation validation
+## Expanded test coverage
+
+- 46 Node tests now cover validation boundaries, provider configuration and
+  failures, cancellation, UTF-8 payload sizes, rate-limit expiry/outages, privacy
+  of errors/logs, and calendar rollover/escaping.
+- 21 browser scenarios run in four profiles: Chromium desktop, Chromium mobile,
+  Firefox desktop, and WebKit mobile emulation (84 browser cases).
+- The full browser run passed 83 cases and identified a macOS WebKit keyboard
+  shortcut assumption. The corrected WebKit navigation case passed its targeted
+  rerun; it uses Option-Tab to traverse links on macOS.
+- A regression test found that invalid calendar dates such as February 30 were
+  silently normalized. Server validation now rejects those inputs.
+- `npm run test:coverage` reports 100% line and 99.25% branch coverage for the
+  backend helpers and form client. It does not report whole-application coverage.
+- The test server strips live email/Redis credentials. CI installs all three
+  browser engines and retains failure reports, traces, and screenshots.
+
+## Initial implementation validation
 
 - Clean `npm ci` completed on Node 22.24.0; npm reported zero vulnerabilities.
 - `npm run check` passed: lint, 8 Node tests, production/prerender build, and

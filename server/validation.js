@@ -75,6 +75,10 @@ export function validateSubmission(body, kind, now = Date.now()) {
     if (
       !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{3})?Z$/.test(requestedAt) ||
       !Number.isFinite(start) ||
+      new Date(start).toISOString() !==
+        (requestedAt.includes('.')
+          ? requestedAt
+          : requestedAt.replace('Z', '.000Z')) ||
       start <= now ||
       start > now + 366 * 86_400_000
     ) {

@@ -2,25 +2,39 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 const paths = ['/', '/about', '/services', '/contact'];
-test('public pages are prerendered, refreshable and accessible in both themes', async ({
-  page,
-  request,
-}, testInfo) => {
-  const errors = [];
-  page.on('pageerror', (error) => errors.push(error.message));
-  page.on('console', (message) => {
-    if (message.type() === 'error') errors.push(message.text());
-  });
-  for (const path of paths) {
+const titles = {
+  '/': 'Mark Ryan | Cybersecurity Expert, Senior Software Engineer, Management Consultant',
+  '/about': 'Profile | Mark Ryan',
+  '/services': 'Advisory Services | Mark Ryan',
+  '/contact': 'Contact | Mark Ryan',
+};
+for (const path of paths) {
+  test(`${path}: prerendering, refresh, metadata and accessibility in both themes`, async ({
+    page,
+    request,
+  }) => {
+    const errors = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    page.on('console', (message) => {
+      if (message.type() === 'error') errors.push(message.text());
+    });
     const response = await request.get(path);
     expect(response.status()).toBe(200);
-    expect(await response.text()).toContain('<h1');
+    const html = await response.text();
+    expect(html).toContain(`<title>${titles[path]}</title>`);
+    expect(html).toContain('<h1');
+    expect(html).not.toContain('name="robots" content="noindex');
     await page.goto(path);
     await page.reload();
+    await expect(page).toHaveTitle(titles[path]);
     await expect(page.locator('h1')).toHaveCount(1);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       'href',
       `https://mark-ryan.io${path}`,
+    );
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
+      'content',
+      titles[path],
     );
     await expect(
       page.locator('nav:visible [aria-current="page"]'),
@@ -39,24 +53,25 @@ test('public pages are prerendered, refreshable and accessible in both themes', 
       const results = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
         .analyze();
-      await page.screenshot({
-        path: testInfo.outputPath(
-          `${path.replaceAll('/', '') || 'home'}-${theme}.png`,
-        ),
-        fullPage: true,
-      });
       expect(results.violations).toEqual([]);
     }
-  }
-  expect(errors).toEqual([]);
-});
+    expect(errors).toEqual([]);
+  });
+}
 
 test('native navigation, anchors, skip links, history and missing pages work', async ({
   page,
   request,
+  browserName,
 }) => {
   await page.goto('/');
-  await page.keyboard.press('Tab');
+  // WebKit on macOS uses Option-Tab to include links in keyboard traversal.
+  // https://github.com/microsoft/playwright/issues/5609
+  await page.keyboard.press(
+    browserName === 'webkit' && process.platform === 'darwin'
+      ? 'Alt+Tab'
+      : 'Tab',
+  );
   await expect(
     page.getByRole('link', { name: 'Skip to content' }),
   ).toBeFocused();
@@ -74,6 +89,8 @@ test('native navigation, anchors, skip links, history and missing pages work', a
   expect(bounds.y).toBeGreaterThanOrEqual(header.y + header.height);
   await page.goBack();
   await expect(page).toHaveURL(/\/contact$/);
+  await page.goForward();
+  await expect(page).toHaveURL(/#book-intro$/);
   const missing = await page.goto('/does-not-exist');
   expect(missing.status()).toBe(404);
   await expect(
@@ -81,6 +98,11 @@ test('native navigation, anchors, skip links, history and missing pages work', a
   ).toBeVisible();
   const oldBlog = await request.get('/blog', { maxRedirects: 0 });
   expect(oldBlog.status()).toBe(302);
+  expect(oldBlog.headers().location).toBe('/about');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+    'content',
+    'noindex, nofollow',
+  );
 });
 
 test('contact retries keep identity and booking serializes the chosen timezone', async ({
@@ -179,28 +201,56 @@ test('API routes never return page HTML and reject malformed JSON', async ({
   expect(oversized.status()).toBe(413);
 });
 
-test('content and metadata work without JavaScript', async ({
-  browser,
-  request,
-}) => {
-  const context = await browser.newContext({ javaScriptEnabled: false });
-  try {
-    const page = await context.newPage();
-    await page.goto('http://127.0.0.1:3100/services');
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+  test('content, navigation and disabled forms work before hydration', async ({
+    page,
+    request,
+  }) => {
+    await page.goto('/services');
     await expect(
       page.getByRole('heading', { name: 'Cybersecurity advisory' }),
     ).toBeVisible();
     await page.getByRole('link', { name: 'Discuss your priorities' }).click();
     await expect(page).toHaveURL(/\/contact#book-intro$/);
+    for (const form of await page.locator('form').all())
+      await expect(form.getByRole('button')).toBeDisabled();
+    expect((await request.get('/social-preview.png')).status()).toBe(200);
+    const sitemap = await (await request.get('/sitemap.xml')).text();
+    for (const path of paths)
+      expect(sitemap).toContain(`<loc>https://mark-ryan.io${path}</loc>`);
+    expect(sitemap).not.toContain('/blog');
+    expect(await (await request.get('/robots.txt')).text()).toContain(
+      'Sitemap: https://mark-ryan.io/sitemap.xml',
+    );
+  });
+});
+
+for (const preference of ['missing', 'invalid']) {
+  test(`a ${preference} theme preference follows the system dark scheme`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ colorScheme: 'dark' });
+    if (preference === 'invalid')
+      await page.addInitScript(() =>
+        localStorage.setItem('mrio-theme', 'invalid-theme'),
+      );
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
     await expect(
-      page.locator('form').first().getByRole('button'),
-    ).toBeDisabled();
-  } finally {
-    await context.close();
-  }
-  expect((await request.get('/social-preview.png')).status()).toBe(200);
-  const sitemap = await (await request.get('/sitemap.xml')).text();
-  for (const path of paths)
-    expect(sitemap).toContain(`<loc>https://mark-ryan.io${path}</loc>`);
-  expect(sitemap).not.toContain('/blog');
+      page.getByRole('button', { name: 'Switch to light theme' }),
+    ).toBeVisible();
+  });
+}
+
+test('direct links with trailing slashes and queries preserve the correct page', async ({
+  page,
+}) => {
+  const response = await page.goto('/services/?source=test');
+  expect(response.status()).toBe(200);
+  await expect(page).toHaveTitle('Advisory Services | Mark Ryan');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    'https://mark-ryan.io/services',
+  );
 });

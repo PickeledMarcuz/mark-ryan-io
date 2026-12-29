@@ -24,25 +24,51 @@ credentials with `VITE_`. Set `APP_PORT` to choose another local port.
 ## Build and verification
 
 ```sh
-npx playwright install chromium
+npx playwright install chromium firefox webkit
 npm run check
 npm start
 ```
 
 `check` runs non-mutating lint, Node tests, the prerendered production build, and
-Chromium browser tests for desktop/mobile layouts. `npm start` serves `dist` and
-the APIs; build first. `npm run serve` is an alias for the same server.
+browser tests in Chromium (desktop/mobile), Firefox (desktop), and WebKit
+(mobile emulation). `npm start` serves `dist` and
+the APIs; build first.
 
 Other commands:
 
 - `npm run lint:fix`: explicitly apply lint fixes.
 - `npm test`: isolated validation, mail, rate-limit, calendar, and client tests.
+- `npm run test:coverage`: run those tests with line/branch/function coverage for
+  `server/*.js` and `src/lib/*.js`. This report does not measure Vue components or
+  the Express entry point; browser tests exercise those separately.
 - `npm run test:e2e`: browser checks against an existing production build on port 3100. Provider responses are mocked; tests never send email.
 - `npm audit`: inspect current dependency advisories.
 - `node scripts/social-preview.js`: regenerate the checked-in social preview PNG
   from its HTML source (requires Playwright Chromium).
 
+To run one browser project during development:
+
+```sh
+npm run test:e2e -- --project=desktop
+npm run test:e2e -- --project=firefox
+npx playwright show-report
+```
+
+Browser tests have fixed locale/timezone settings, freeze time for date-sensitive
+cases, and clear mail/Redis credentials from the test-server environment. Tests
+cover pending submissions, retries, retained input, provider outages, native
+validation, winter/summer timezone conversion, no-JavaScript content, navigation,
+metadata, and accessible form feedback. Page accessibility checks are separate
+per route so failures identify the affected page. Mobile projects emulate devices;
+they do not replace testing on physical phones.
+
+Node tests cover field and timestamp boundaries, impossible dates, oversized
+UTF-8 requests, rate-limit expiry and outages, recipient restrictions, timeout
+cancellation, privacy of errors/logs, and calendar line folding and date rollover.
+No external email or Redis services are called by these tests.
+
 GitHub Actions runs checks and dependency auditing on pushes and pull requests.
+On failure it retains the HTML report, traces, and screenshots for seven days.
 Tests parse calendar output using ICAL.js; actual client imports are a release
 check, not implied by parser tests.
 
