@@ -5,85 +5,195 @@
         <section-intro
           eyebrow="Contact"
           title="Start with the problem, not the pitch."
-          copy="If you are working through cyber risk, delivery issues, architecture decisions, or a broader transformation challenge, this site should make it clear where I fit."
+          copy="Tell me about the decision you need to make, the challenges your team faces, and the support you are looking for."
         />
         <p class="contact-kicker">
-          Available for advisory, interim leadership, and targeted technical engagements.
+          Available for advisory, interim leadership, and targeted technical
+          engagements.
         </p>
       </div>
 
       <div class="panel contact-panel text-left">
-        <h2 id="book-intro" class="contact-panel__title text-gray-900">Book a 1-hour intro</h2>
+        <h2
+          id="book-intro"
+          tabindex="-1"
+          class="contact-panel__title text-gray-900"
+        >
+          Request a 1-hour introductory call
+        </h2>
         <p class="contact-panel__copy">
-          Pick a preferred time and share a little context. The site sends Mark a private calendar
-          request without publishing an email address on the page.
+          Suggest a time and share a little context. I will reply by email to
+          agree a time; submitting this form does not confirm a booking.
         </p>
 
         <form class="contact-form" @submit.prevent="submitBooking">
-          <label>
-            <span>Name</span>
-            <input v-model="bookingForm.name" type="text" name="booking-name" autocomplete="name" required />
-          </label>
-          <label>
-            <span>Your email</span>
-            <input v-model="bookingForm.email" type="email" name="booking-email" autocomplete="email" required />
-          </label>
-          <label>
-            <span>Preferred time</span>
-            <input v-model="bookingForm.requestedAt" type="datetime-local" name="booking-time" required />
-          </label>
-          <label>
-            <span>Context</span>
-            <textarea
-              v-model="bookingForm.message"
-              name="booking-message"
-              rows="4"
-              placeholder="What would be useful to discuss?"
-            />
-          </label>
-          <button class="primary-button" type="submit" :disabled="bookingStatus === 'sending'">
-            {{ bookingStatus === 'sending' ? 'Sending request...' : 'Book an intro' }}
-          </button>
-          <p v-if="bookingMessage" :class="['form-status', bookingStatus === 'error' ? 'form-status--error' : '']">
-            {{ bookingMessage }}
-          </p>
+          <fieldset :disabled="!ready || bookingStatus === 'sending'">
+            <legend class="sr-only">Request an introductory call</legend>
+            <label class="honeypot" aria-hidden="true"
+              >Website<input
+                v-model="bookingForm.website"
+                tabindex="-1"
+                autocomplete="off"
+                name="booking-website"
+            /></label>
+            <label>
+              <span>Name</span>
+              <input
+                v-model="bookingForm.name"
+                type="text"
+                name="booking-name"
+                autocomplete="name"
+                maxlength="120"
+                required
+              />
+            </label>
+            <label>
+              <span>Your email</span>
+              <input
+                v-model="bookingForm.email"
+                type="email"
+                name="booking-email"
+                autocomplete="email"
+                maxlength="180"
+                required
+              />
+            </label>
+            <label>
+              <span>Preferred time</span>
+              <span id="booking-timezone" class="field-hint"
+                >Timezone: {{ timezone }}</span
+              >
+              <input
+                v-model="bookingForm.requestedAt"
+                type="datetime-local"
+                name="booking-time"
+                :min="minimumTime"
+                aria-describedby="booking-timezone"
+                required
+              />
+            </label>
+            <label>
+              <span>Context</span>
+              <textarea
+                v-model="bookingForm.message"
+                name="booking-message"
+                rows="4"
+                maxlength="1200"
+                placeholder="What would be useful to discuss?"
+              />
+            </label>
+            <button
+              class="primary-button"
+              type="submit"
+              :disabled="bookingStatus === 'sending'"
+            >
+              {{
+                bookingStatus === 'sending'
+                  ? 'Sending request...'
+                  : 'Request an introductory call'
+              }}
+            </button>
+            <p
+              role="status"
+              aria-live="polite"
+              aria-atomic="true"
+              :class="[
+                'form-status',
+                bookingStatus === 'error' ? 'form-status--error' : '',
+              ]"
+            >
+              {{ bookingMessage }}
+            </p>
+          </fieldset>
         </form>
+        <noscript><p>Enable JavaScript to send this form.</p></noscript>
       </div>
     </div>
 
     <div class="contact-grid contact-grid--lower">
       <div class="panel contact-message text-left">
-        <h2 class="contact-panel__title text-gray-900">Send a private message</h2>
+        <h2 class="contact-panel__title text-gray-900">
+          Send a private message
+        </h2>
         <p class="contact-panel__copy">
-          This form sends through the backend, so your destination email stays private.
+          Share your question and I will reply using the email address you
+          provide. Please leave out passwords and confidential client
+          information.
         </p>
 
         <form class="contact-form" @submit.prevent="submitContact">
-          <label>
-            <span>Name</span>
-            <input v-model="contactForm.name" type="text" name="contact-name" autocomplete="name" required />
-          </label>
-          <label>
-            <span>Your email</span>
-            <input v-model="contactForm.email" type="email" name="contact-email" autocomplete="email" required />
-          </label>
-          <label>
-            <span>Message</span>
-            <textarea v-model="contactForm.message" name="contact-message" rows="5" required />
-          </label>
-          <button class="secondary-button" type="submit" :disabled="contactStatus === 'sending'">
-            {{ contactStatus === 'sending' ? 'Sending message...' : 'Email Mark' }}
-          </button>
-          <p v-if="contactMessage" :class="['form-status', contactStatus === 'error' ? 'form-status--error' : '']">
-            {{ contactMessage }}
-          </p>
+          <fieldset :disabled="!ready || contactStatus === 'sending'">
+            <legend class="sr-only">Send a message</legend>
+            <label class="honeypot" aria-hidden="true"
+              >Website<input
+                v-model="contactForm.website"
+                tabindex="-1"
+                autocomplete="off"
+                name="contact-website"
+            /></label>
+            <label>
+              <span>Name</span>
+              <input
+                v-model="contactForm.name"
+                type="text"
+                name="contact-name"
+                autocomplete="name"
+                maxlength="120"
+                required
+              />
+            </label>
+            <label>
+              <span>Your email</span>
+              <input
+                v-model="contactForm.email"
+                type="email"
+                name="contact-email"
+                autocomplete="email"
+                maxlength="180"
+                required
+              />
+            </label>
+            <label>
+              <span>Message</span>
+              <textarea
+                v-model="contactForm.message"
+                name="contact-message"
+                rows="5"
+                maxlength="3000"
+                required
+              />
+            </label>
+            <button
+              class="secondary-button"
+              type="submit"
+              :disabled="contactStatus === 'sending'"
+            >
+              {{
+                contactStatus === 'sending'
+                  ? 'Sending message...'
+                  : 'Email Mark'
+              }}
+            </button>
+            <p
+              role="status"
+              aria-live="polite"
+              aria-atomic="true"
+              :class="[
+                'form-status',
+                contactStatus === 'error' ? 'form-status--error' : '',
+              ]"
+            >
+              {{ contactMessage }}
+            </p>
+          </fieldset>
         </form>
+        <noscript><p>Enable JavaScript to send this form.</p></noscript>
       </div>
 
       <div class="panel contact-models text-left">
         <section-intro
           eyebrow="Good Reasons To Reach Out"
-          title="Use the site as a starting point when you need judgment, technical depth, or momentum."
+          title="Ways we can work together."
           :level="2"
         />
         <ul class="contact-models__list">
@@ -97,85 +207,82 @@
 <script>
 import SectionIntro from '../components/SectionIntro.vue';
 import { contactContent } from '../content/siteContent';
+import { postForm } from '../lib/forms.js';
 
 export default {
   name: 'ContactPage',
-  components: {
-    SectionIntro,
-  },
+  components: { SectionIntro },
   data() {
     return {
       ...contactContent,
+      ready: false,
+      timezone: 'your local timezone',
+      minimumTime: '',
       bookingForm: {
         name: '',
         email: '',
         requestedAt: '',
         message: '',
+        website: '',
       },
+      contactForm: { name: '', email: '', message: '', website: '' },
       bookingMessage: '',
       bookingStatus: 'idle',
-      contactForm: {
-        name: '',
-        email: '',
-        message: '',
-      },
       contactMessage: '',
       contactStatus: 'idle',
+      attempts: {},
     };
   },
+  mounted() {
+    this.ready = true;
+    this.timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    const now = new Date();
+    this.minimumTime = new Date(now.getTime() - now.getTimezoneOffset() * 60000)
+      .toISOString()
+      .slice(0, 16);
+  },
   methods: {
-    async submitBooking() {
-      await this.submitForm({
-        endpoint: '/api/booking',
-        form: {
-          ...this.bookingForm,
-          requestedAt: new Date(this.bookingForm.requestedAt).toISOString(),
-        },
-        statusKey: 'bookingStatus',
-        messageKey: 'bookingMessage',
-        successMessage: 'Intro request sent. Mark will receive a one-hour calendar request.',
-        resetForm: () => {
-          this.bookingForm.requestedAt = '';
-          this.bookingForm.message = '';
-        },
+    submitBooking() {
+      const date = new Date(this.bookingForm.requestedAt);
+      if (!Number.isFinite(date.getTime()) || date.getTime() <= Date.now()) {
+        this.bookingStatus = 'error';
+        this.bookingMessage = 'Choose a future date and time.';
+        return;
+      }
+      return this.submitForm('booking', {
+        ...this.bookingForm,
+        requestedAt: date.toISOString(),
       });
     },
-    async submitContact() {
-      await this.submitForm({
-        endpoint: '/api/contact',
-        form: this.contactForm,
-        statusKey: 'contactStatus',
-        messageKey: 'contactMessage',
-        successMessage: 'Message sent privately. Mark will receive it without exposing his email here.',
-        resetForm: () => {
-          this.contactForm.message = '';
-        },
-      });
+    submitContact() {
+      return this.submitForm('contact', { ...this.contactForm });
     },
-    async submitForm({ endpoint, form, statusKey, messageKey, successMessage, resetForm }) {
-      this[statusKey] = 'sending';
-      this[messageKey] = '';
-
+    async submitForm(kind, form) {
+      if (this[`${kind}Status`] === 'sending' || !this.ready) return;
+      this[`${kind}Status`] = 'sending';
+      this[`${kind}Message`] = '';
       try {
-        const response = await fetch(endpoint, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify(form),
-        });
-        const result = await response.json();
-
-        if (!response.ok) {
-          throw new Error(result.error || 'Something went wrong.');
+        const fingerprint = JSON.stringify(form);
+        if (this.attempts[kind]?.fingerprint !== fingerprint) {
+          this.attempts[kind] = {
+            fingerprint,
+            submissionId: crypto.randomUUID(),
+            submittedAt: new Date().toISOString(),
+          };
         }
-
-        this[statusKey] = 'sent';
-        this[messageKey] = successMessage;
-        resetForm();
+        const { submissionId, submittedAt } = this.attempts[kind];
+        await postForm(`/api/${kind}`, { ...form, submissionId, submittedAt });
+        this[`${kind}Status`] = 'sent';
+        this[`${kind}Message`] =
+          kind === 'booking'
+            ? 'Request received. I will reply by email to confirm a suitable time.'
+            : 'Message received. I will reply using the email address you provided.';
+        this[`${kind}Form`].message = '';
+        if (kind === 'booking') this.bookingForm.requestedAt = '';
+        delete this.attempts[kind];
       } catch (error) {
-        this[statusKey] = 'error';
-        this[messageKey] = error.message;
+        this[`${kind}Status`] = 'error';
+        this[`${kind}Message`] = error.message;
       }
     },
   },
@@ -230,6 +337,15 @@ export default {
   margin-top: 1.5rem;
 }
 
+.contact-form fieldset {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
 .contact-form label {
   display: grid;
   gap: 0.45rem;
@@ -267,13 +383,13 @@ export default {
 }
 
 .form-status {
-  color: #0f766e;
+  color: var(--status-success);
   font-weight: 700;
   line-height: 1.6;
 }
 
 .form-status--error {
-  color: #b91c1c;
+  color: var(--status-error);
 }
 
 .contact-message,

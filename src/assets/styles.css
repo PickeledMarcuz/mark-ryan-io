@@ -1,7 +1,10 @@
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap');
 
 :root {
-  color-scheme: dark light;
+  color-scheme: light;
+  --status-success: #0f766e;
+  --status-error: #b91c1c;
+  --eyebrow-color: #1e40af;
   --page-bg: #f7f8f5;
   --shell-top: #f8faf7;
   --shell-top-secondary: #eef4ef;
@@ -50,10 +53,14 @@
   --footer-label: #e5e7eb;
   --footer-link: #cbd5e1;
   --footer-bottom-border: rgba(148, 163, 184, 0.12);
-  --footer-meta: #64748b;
+  --footer-meta: #94a3b8;
 }
 
 :root[data-theme='dark'] {
+  color-scheme: dark;
+  --status-success: #5eead4;
+  --status-error: #fca5a5;
+  --eyebrow-color: #93c5fd;
   --page-bg: #0b1217;
   --shell-top: #0c151b;
   --shell-top-secondary: #111d25;
@@ -108,6 +115,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 15rem;
 }
 
 body {
@@ -115,7 +123,9 @@ body {
   font-family: 'Manrope', sans-serif;
   background: var(--page-bg);
   color: var(--text);
-  transition: background 180ms ease, color 180ms ease;
+  transition:
+    background 180ms ease,
+    color 180ms ease;
 }
 
 h1,
@@ -148,7 +158,7 @@ button {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.28em;
-  color: var(--brand-blue);
+  color: var(--eyebrow-color);
 }
 
 .eyebrow-muted {
@@ -347,5 +357,65 @@ button {
 @media (max-width: 640px) {
   .section-shell {
     width: min(calc(100% - 24px), 1180px);
+  }
+}
+
+/* Focus and reading order remain native across prerendered pages. */
+:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 4px;
+}
+:root[data-theme='dark'] :focus-visible {
+  outline-color: #93c5fd;
+}
+.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 1rem;
+  z-index: 100;
+  padding: 1rem;
+  background: var(--page-bg);
+  color: var(--text);
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: translateY(0);
+}
+.sr-only,
+.honeypot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.panel-dark .eyebrow,
+.hero-section .eyebrow {
+  color: #93c5fd;
+}
+:root[data-theme='dark'] .eyebrow-accent {
+  color: #5eead4;
+}
+.panel-dark .metric-card {
+  background: rgba(255, 255, 255, 0.04);
+}
+.panel-dark .text-gray-400 {
+  color: #b1c0d5;
+}
+.field-hint {
+  font-weight: 400;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
   }
 }

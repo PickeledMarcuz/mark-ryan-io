@@ -1,11 +1,7 @@
 <template>
   <header class="site-header">
     <div class="section-shell site-header__inner">
-      <a
-        class="site-header__brand"
-        href="/"
-        @click="handleNavigate($event, '/')"
-      >
+      <a class="site-header__brand" href="/">
         <span class="brand-mark">
           <img
             class="brand-mark__image"
@@ -14,25 +10,28 @@
           />
         </span>
         <span>
-          <span class="brand-kicker">
-            Mark Ryan
-          </span>
+          <span class="brand-kicker"> Mark Ryan </span>
           <span class="brand-subtitle">
             Cybersecurity, Engineering, Advisory
           </span>
         </span>
       </a>
 
-      <nav class="site-header__nav site-header__nav--desktop">
+      <nav
+        aria-label="Main navigation"
+        class="site-header__nav site-header__nav--desktop"
+      >
         <a
           v-for="route in routes"
           :key="route.path"
           :href="route.path"
+          :aria-current="currentPath === route.path ? 'page' : undefined"
           :class="[
             'nav-button',
-            currentPath === route.path ? 'nav-button--active' : 'nav-button--default',
+            currentPath === route.path
+              ? 'nav-button--active'
+              : 'nav-button--default',
           ]"
-          @click="handleNavigate($event, route.path)"
         >
           {{ route.label }}
         </a>
@@ -40,27 +39,28 @@
 
       <div class="site-header__actions">
         <theme-toggle :current-theme="theme" @toggle="$emit('toggle-theme')" />
-        <a
-          class="site-header__cta"
-          href="/contact#book-intro"
-          @click="handleNavigate($event, '/contact#book-intro')"
-        >
-          Book a conversation
+        <a class="site-header__cta" href="/contact#book-intro">
+          Request a call
         </a>
       </div>
     </div>
 
-    <nav class="site-header__nav site-header__nav--mobile">
+    <nav
+      aria-label="Main navigation"
+      class="site-header__nav site-header__nav--mobile"
+    >
       <div class="section-shell site-header__nav-list">
         <a
           v-for="route in routes"
           :key="route.path"
           :href="route.path"
+          :aria-current="currentPath === route.path ? 'page' : undefined"
           :class="[
             'nav-button',
-            currentPath === route.path ? 'nav-button--active' : 'nav-button--mobile',
+            currentPath === route.path
+              ? 'nav-button--active'
+              : 'nav-button--mobile',
           ]"
-          @click="handleNavigate($event, route.path)"
         >
           {{ route.label }}
         </a>
@@ -91,17 +91,7 @@ export default {
       required: true,
     },
   },
-  emits: ['navigate', 'toggle-theme'],
-  methods: {
-    handleNavigate(event, path) {
-      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
-        return;
-      }
-
-      event.preventDefault();
-      this.$emit('navigate', path);
-    },
-  },
+  emits: ['toggle-theme'],
 };
 </script>
 
@@ -165,7 +155,7 @@ export default {
 
 .brand-kicker {
   display: block;
-  color: var(--brand-blue);
+  color: var(--eyebrow-color);
   font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -258,7 +248,7 @@ export default {
   color: var(--header-cta-hover-text);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   .site-header__nav--desktop {
     display: none;
   }
@@ -274,6 +264,19 @@ export default {
 }
 
 @media (max-width: 640px) {
+  .site-header__nav-list {
+    gap: 0.25rem;
+    justify-content: space-between;
+    border-radius: 24px;
+  }
+  .nav-button {
+    padding: 0.65rem 0.75rem;
+    font-size: 0.85rem;
+  }
+  .site-header__cta {
+    padding: 0.8rem 1rem;
+  }
+
   .site-header {
     top: 0.5rem;
     padding-top: 0.5rem;

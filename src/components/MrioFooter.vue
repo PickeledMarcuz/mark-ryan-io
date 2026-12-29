@@ -2,39 +2,34 @@
   <footer class="footer-shell">
     <div class="section-shell footer-grid">
       <div>
-        <p class="footer-kicker">
-          Mark Ryan
-        </p>
+        <p class="footer-kicker">Mark Ryan</p>
         <h2 class="footer-title">
-          Trusted for security, engineering leadership, and business-critical delivery.
+          Trusted for security, engineering leadership, and business-critical
+          delivery.
         </h2>
         <p class="footer-copy">
-          I help organizations reduce risk, modernize software delivery, and make better
-          technology decisions with executive-level clarity.
+          I help organizations reduce risk, modernize software delivery, and
+          make better technology decisions with executive-level clarity.
         </p>
       </div>
 
       <div>
-        <p class="footer-label">
-          Navigate
-        </p>
+        <p class="footer-label">Navigate</p>
         <div class="footer-links">
-          <a class="footer-link" href="/" @click="handleNavigate($event, '/')">Home</a>
-          <a class="footer-link" href="/about" @click="handleNavigate($event, '/about')">Profile</a>
-          <a class="footer-link" href="/services" @click="handleNavigate($event, '/services')">Advisory</a>
-          <a class="footer-link" href="/blog" @click="handleNavigate($event, '/blog')">Insights</a>
+          <a class="footer-link" href="/">Home</a>
+          <a class="footer-link" href="/about">Profile</a>
+          <a class="footer-link" href="/services">Advisory</a>
         </div>
       </div>
 
       <div>
-        <p class="footer-label">
-          Contact
-        </p>
+        <p class="footer-label">Contact</p>
         <div class="footer-contact stack-sm">
-          <p>Available for advisory, technical leadership, and transformation engagements.</p>
-          <a class="footer-link" href="/contact" @click="handleNavigate($event, '/contact')">
-            Start a conversation
-          </a>
+          <p>
+            Available for advisory, technical leadership, and transformation
+            engagements.
+          </p>
+          <a class="footer-link" href="/contact"> Start a conversation </a>
         </div>
       </div>
     </div>
@@ -42,7 +37,10 @@
     <div class="footer-bottom">
       <div class="section-shell footer-bottom__inner">
         <p>© Mark Ryan. Built for trusted digital leadership.</p>
-        <p>Cybersecurity expert • Senior software engineer • Management consultant</p>
+        <p>
+          Cybersecurity expert • Senior software engineer • Management
+          consultant
+        </p>
       </div>
     </div>
   </footer>
@@ -51,17 +49,6 @@
 <script>
 export default {
   name: 'MrioFooter',
-  emits: ['navigate'],
-  methods: {
-    handleNavigate(event, path) {
-      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
-        return;
-      }
-
-      event.preventDefault();
-      this.$emit('navigate', path);
-    },
-  },
 };
 </script>
 

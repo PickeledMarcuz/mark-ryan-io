@@ -62,7 +62,8 @@ export const homeContent = {
     },
     {
       label: 'Management consulting',
-      title: 'Executive alignment, prioritization, and transformation planning.',
+      title:
+        'Executive alignment, prioritization, and transformation planning.',
     },
   ],
   positioningItems: [
@@ -157,17 +158,17 @@ export const servicesContent = {
     {
       eyebrow: '01',
       title: 'Cybersecurity advisory',
-      body: 'Security posture reviews, secure architecture guidance, risk interpretation, and remediation planning built for real operating environments.',
+      body: 'For teams assessing platform risk: an architecture and security review, a prioritized findings report, and a remediation roadmap with clear ownership.',
     },
     {
       eyebrow: '02',
       title: 'Engineering leadership',
-      body: 'Architecture reviews, modernization strategy, delivery recovery, and leadership support for complex platforms and product teams.',
+      body: 'For engineering teams facing delivery or reliability problems: an architecture assessment, documented technical decisions, and a sequenced modernization plan.',
     },
     {
       eyebrow: '03',
       title: 'Management consulting',
-      body: 'Operating model alignment, transformation roadmaps, stakeholder coordination, and decision support for strategic initiatives.',
+      body: 'For leaders planning technology change: a current-state assessment, options and tradeoffs, and a delivery roadmap with milestones and decision points.',
     },
   ],
   serviceModels: [
@@ -185,43 +186,6 @@ export const servicesContent = {
       eyebrow: 'Structured consulting',
       title: 'Diagnosis through delivery planning',
       body: 'Engagements that move from assessment to roadmap, governance, and execution support.',
-    },
-  ],
-};
-
-export const blogContent = {
-  posts: [
-    {
-      eyebrow: 'Engineering',
-      title: 'How I approach secure platform modernization',
-      body: 'A practical note on reducing risk while improving maintainability, reliability, and team velocity.',
-    },
-    {
-      eyebrow: 'Cybersecurity',
-      title: 'Security reviews that engineering teams can act on',
-      body: 'Example thinking on turning findings into sequencing, ownership, and delivery-ready remediation.',
-    },
-    {
-      eyebrow: 'Leadership',
-      title: 'Explaining technical risk without losing the room',
-      body: 'A short executive-facing framework for connecting cyber and engineering tradeoffs to business decisions.',
-    },
-  ],
-  topics: [
-    {
-      eyebrow: 'Cybersecurity',
-      title: 'Security as an operational capability',
-      body: 'Writing on governance, controls, resilience, and how to build secure-by-design habits into delivery teams.',
-    },
-    {
-      eyebrow: 'Engineering',
-      title: 'Better systems, better technical decisions',
-      body: 'Commentary on architecture, modernization, reliability, and leadership patterns that help teams scale responsibly.',
-    },
-    {
-      eyebrow: 'Consulting',
-      title: 'Turning ambiguity into action',
-      body: 'Thought pieces on transformation, prioritization, and decision frameworks for complex technology environments.',
     },
   ],
 };

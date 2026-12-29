@@ -12,7 +12,9 @@
       <div class="panel about-profile text-left">
         <h2 class="about-profile__title">How I show up</h2>
         <ul class="about-highlights">
-          <li v-for="highlight in highlights" :key="highlight">{{ highlight }}</li>
+          <li v-for="highlight in highlights" :key="highlight">
+            {{ highlight }}
+          </li>
         </ul>
         <div class="about-profile__grid">
           <info-card
@@ -38,7 +40,7 @@
     </div>
 
     <div class="panel about-credentials text-left">
-      <p class="eyebrow">Credentials And Working Style</p>
+      <p class="eyebrow">Working Style</p>
       <div class="about-credentials__grid">
         <info-card
           v-for="credential in credentials"
