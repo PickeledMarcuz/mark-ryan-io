@@ -23,7 +23,8 @@ app.all('/api/booking', booking);
 app.use('/api', (request, response) =>
   response.status(404).json({ error: 'Endpoint not found.' }),
 );
-app.get('/blog', (request, response) => response.redirect(302, '/about'));
+// Match the temporary redirect configured in vercel.json.
+app.get('/blog', (request, response) => response.redirect(307, '/about'));
 if (development) {
   const { createServer } = await import('vite');
   const vite = await createServer({

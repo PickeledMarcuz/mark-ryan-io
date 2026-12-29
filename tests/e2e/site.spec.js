@@ -97,7 +97,7 @@ test('native navigation, anchors, skip links, history and missing pages work', a
     page.getByRole('heading', { name: 'Page not found' }),
   ).toBeVisible();
   const oldBlog = await request.get('/blog', { maxRedirects: 0 });
-  expect(oldBlog.status()).toBe(302);
+  expect(oldBlog.status()).toBe(307);
   expect(oldBlog.headers().location).toBe('/about');
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
     'content',
